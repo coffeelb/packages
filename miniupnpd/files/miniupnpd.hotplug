@@ -40,6 +40,12 @@ fi
 
 [ "$DEVICE" != "$ifname" ] && [ "$DEVICE" != "$ifname6" ] && exit 0
 
-grep -qs "^ext_ifname=$ifname" "$tmpconf" && grep -qs "^ext_ifname6=$ifname6" "$tmpconf" && exit 0
+if grep -qs "^ext_ifname=$ifname$" "$tmpconf"; then
+	if [ -n "$ifname6" ]; then
+		grep -qs "^ext_ifname6=$ifname6$" "$tmpconf" && exit 0
+	else
+		! grep -qs "^ext_ifname6=" "$tmpconf" && exit 0
+	fi
+fi
 
 /etc/init.d/miniupnpd restart

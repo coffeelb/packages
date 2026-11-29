@@ -124,7 +124,7 @@ upnpd() {
 
 		{
 		echo "ext_ifname=$ifname"
-		echo "ext_ifname6=$ifname6"
+		[ -n "$ifname6" ] && echo "ext_ifname6=$ifname6"
 		[ -n "$external_ip" ] && echo "ext_ip=$external_ip"
 
 		local iface
@@ -192,6 +192,7 @@ upnpd() {
 		fi
 	else
 		logger -t "upnp daemon" "external interface not found, not starting"
+		return 1
 	fi
 
 	procd_open_instance
